@@ -1,0 +1,133 @@
+<section>
+  <div class="page-title">
+    <div>
+      <h1>{{ pessoaId() ? 'Editar pessoa' : 'Nova pessoa' }}</h1>
+      <p>Preencha os dados cadastrais e ao menos um endereco.</p>
+    </div>
+    <a class="secondary-button" routerLink="/pessoas">Voltar</a>
+  </div>
+
+  @if (loading()) {
+    <div class="loading-state">Carregando cadastro...</div>
+  } @else {
+    <form class="panel person-form" [formGroup]="form" (ngSubmit)="salvar()" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label for="nome">Nome</label>
+          <input id="nome" type="text" formControlName="nome" />
+          @if (isInvalid('nome')) {
+            <span class="field-error">Nome deve ter entre 2 e 120 caracteres.</span>
+          }
+        </div>
+
+        <div class="field">
+          <label for="cpf">CPF</label>
+          <input id="cpf" type="text" formControlName="cpf" placeholder="Somente numeros" />
+          @if (isInvalid('cpf')) {
+            <span class="field-error">Informe um CPF valido.</span>
+          }
+        </div>
+
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input id="email" type="email" formControlName="email" />
+          @if (isInvalid('email')) {
+            <span class="field-error">Informe um e-mail valido.</span>
+          }
+        </div>
+
+        <div class="field">
+          <label for="dataNascimento">Data de nascimento</label>
+          <input id="dataNascimento" type="date" formControlName="dataNascimento" />
+          @if (isInvalid('dataNascimento')) {
+            <span class="field-error">Data de nascimento e obrigatoria.</span>
+          }
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <h2>Enderecos</h2>
+        <button class="secondary-button" type="button" (click)="adicionarEndereco()">Adicionar endereco</button>
+      </div>
+
+      <div formArrayName="enderecos" class="addresses">
+        @for (endereco of enderecos.controls; track $index; let index = $index) {
+          <fieldset class="address-card" [formGroupName]="index">
+            <legend>Endereco {{ index + 1 }}</legend>
+
+            <div class="address-actions">
+              <label class="principal-flag">
+                <input type="checkbox" formControlName="principal" />
+                Principal
+              </label>
+              <button class="link-button" type="button" (click)="marcarPrincipal(index)">Marcar principal</button>
+              <button class="link-button danger-link" type="button" (click)="removerEndereco(index)">Remover</button>
+            </div>
+
+            <div class="form-grid address-grid">
+              <div class="field">
+                <label [for]="'cep-' + index">CEP</label>
+                <input [id]="'cep-' + index" type="text" formControlName="cep" placeholder="01001000" />
+                @if (isEnderecoInvalid(index, 'cep')) {
+                  <span class="field-error">CEP deve conter 8 digitos.</span>
+                }
+              </div>
+
+              <div class="field wide">
+                <label [for]="'logradouro-' + index">Logradouro</label>
+                <input [id]="'logradouro-' + index" type="text" formControlName="logradouro" />
+                @if (isEnderecoInvalid(index, 'logradouro')) {
+                  <span class="field-error">Logradouro e obrigatorio.</span>
+                }
+              </div>
+
+              <div class="field">
+                <label [for]="'numero-' + index">Numero</label>
+                <input [id]="'numero-' + index" type="text" formControlName="numero" />
+                @if (isEnderecoInvalid(index, 'numero')) {
+                  <span class="field-error">Numero e obrigatorio.</span>
+                }
+              </div>
+
+              <div class="field">
+                <label [for]="'complemento-' + index">Complemento</label>
+                <input [id]="'complemento-' + index" type="text" formControlName="complemento" />
+              </div>
+
+              <div class="field">
+                <label [for]="'bairro-' + index">Bairro</label>
+                <input [id]="'bairro-' + index" type="text" formControlName="bairro" />
+                @if (isEnderecoInvalid(index, 'bairro')) {
+                  <span class="field-error">Bairro e obrigatorio.</span>
+                }
+              </div>
+
+              <div class="field">
+                <label [for]="'cidade-' + index">Cidade</label>
+                <input [id]="'cidade-' + index" type="text" formControlName="cidade" />
+                @if (isEnderecoInvalid(index, 'cidade')) {
+                  <span class="field-error">Cidade e obrigatoria.</span>
+                }
+              </div>
+
+              <div class="field">
+                <label [for]="'uf-' + index">UF</label>
+                <input [id]="'uf-' + index" type="text" formControlName="uf" maxlength="2" />
+                @if (isEnderecoInvalid(index, 'uf')) {
+                  <span class="field-error">UF invalida.</span>
+                }
+              </div>
+            </div>
+          </fieldset>
+        }
+      </div>
+
+      <div class="actions form-actions">
+        <button class="primary-button" type="submit" [disabled]="saving()">
+          {{ saving() ? 'Salvando...' : 'Salvar' }}
+        </button>
+        <a class="secondary-button" routerLink="/pessoas">Cancelar</a>
+      </div>
+    </form>
+  }
+</section>

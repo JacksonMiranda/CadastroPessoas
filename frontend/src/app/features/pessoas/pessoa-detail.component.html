@@ -1,0 +1,73 @@
+<section>
+  @if (loading()) {
+    <div class="loading-state">Carregando pessoa...</div>
+  } @else if (pessoa(); as pessoa) {
+    <div class="page-title">
+      <div>
+        <h1>{{ pessoa.nome }}</h1>
+        <p>{{ pessoa.email }}</p>
+      </div>
+      <div class="actions">
+        <a class="secondary-button" routerLink="/pessoas">Voltar</a>
+        <a class="primary-button" [routerLink]="['/pessoas', pessoa.id, 'editar']">Editar</a>
+      </div>
+    </div>
+
+    <article class="panel detail-grid">
+      <div class="detail-item">
+        <span>CPF</span>
+        <strong>{{ pessoa.cpf }}</strong>
+      </div>
+      <div class="detail-item">
+        <span>Data de nascimento</span>
+        <strong>{{ pessoa.dataNascimento }}</strong>
+      </div>
+      <div class="detail-item">
+        <span>Status</span>
+        <strong>
+          <span class="badge" [class.active]="pessoa.status === 'ATIVO'" [class.inactive]="pessoa.status === 'INATIVO'">
+            {{ pessoa.status }}
+          </span>
+        </strong>
+      </div>
+      <div class="detail-item">
+        <span>Total de enderecos</span>
+        <strong>{{ pessoa.enderecos.length }}</strong>
+      </div>
+    </article>
+
+    <section class="panel addresses-panel">
+      <div class="section-title">
+        <h2>Enderecos</h2>
+      </div>
+      <div class="addresses">
+        @for (endereco of pessoa.enderecos; track endereco.id) {
+          <article class="address-card">
+            <div>
+              <h3>{{ endereco.logradouro }}, {{ endereco.numero }}</h3>
+              <p>{{ endereco.bairro }} - {{ endereco.cidade }}/{{ endereco.uf }}</p>
+              <p>CEP {{ endereco.cep }}</p>
+              @if (endereco.complemento) {
+                <p>{{ endereco.complemento }}</p>
+              }
+            </div>
+            @if (endereco.principal) {
+              <span class="badge active">Principal</span>
+            }
+          </article>
+        }
+      </div>
+    </section>
+
+    <div class="panel critical-actions">
+      <button class="secondary-button" type="button" (click)="alterarStatus()">
+        {{ pessoa.status === 'ATIVO' ? 'Inativar pessoa' : 'Reativar pessoa' }}
+      </button>
+      @if (pessoa.status === 'INATIVO') {
+        <button class="danger-button" type="button" (click)="excluir()">Excluir pessoa</button>
+      }
+    </div>
+  } @else {
+    <div class="empty-state">Pessoa nao encontrada.</div>
+  }
+</section>

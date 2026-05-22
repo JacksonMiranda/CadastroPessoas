@@ -1,0 +1,87 @@
+.person-form {
+  display: grid;
+  gap: 22px;
+}
+
+.form-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.section-heading {
+  align-items: center;
+  border-top: 1px solid #e3e8ef;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 20px;
+}
+
+.section-heading h2 {
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.addresses {
+  display: grid;
+  gap: 16px;
+}
+
+.address-card {
+  border: 1px solid #d7dee8;
+  border-radius: 8px;
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 18px;
+}
+
+.address-card legend {
+  color: #334155;
+  font-weight: 800;
+  padding: 0 8px;
+}
+
+.address-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.principal-flag {
+  align-items: center;
+  color: #334155;
+  display: inline-flex;
+  font-weight: 700;
+  gap: 7px;
+}
+
+.danger-link {
+  color: #b42318;
+}
+
+.wide {
+  grid-column: span 2;
+}
+
+.form-actions {
+  border-top: 1px solid #e3e8ef;
+  padding-top: 20px;
+}
+
+@media (max-width: 760px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wide {
+    grid-column: auto;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+}

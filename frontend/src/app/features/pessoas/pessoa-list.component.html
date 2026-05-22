@@ -1,0 +1,76 @@
+<section>
+  <div class="page-title">
+    <div>
+      <h1>Pessoas</h1>
+      <p>Cadastro com enderecos, validacao de CPF e controle de status.</p>
+    </div>
+    <a class="primary-button" routerLink="/pessoas/novo">Nova pessoa</a>
+  </div>
+
+  <form class="filters panel" [formGroup]="filterForm" (ngSubmit)="carregar()">
+    <div class="field">
+      <label for="q">Busca</label>
+      <input id="q" type="search" formControlName="q" placeholder="Nome ou CPF" />
+    </div>
+
+    <div class="field">
+      <label for="status">Status</label>
+      <select id="status" formControlName="status">
+        <option value="">Todos</option>
+        <option value="ATIVO">Ativo</option>
+        <option value="INATIVO">Inativo</option>
+      </select>
+    </div>
+
+    <div class="filter-actions">
+      <button class="primary-button" type="submit">Filtrar</button>
+      <button class="secondary-button" type="button" (click)="limparFiltros()">Limpar</button>
+    </div>
+  </form>
+
+  @if (loading()) {
+    <div class="loading-state">Carregando pessoas...</div>
+  } @else if (!pessoas().length) {
+    <div class="empty-state">Nenhuma pessoa encontrada.</div>
+  } @else {
+    <div class="panel table-panel">
+      <table>
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>CPF</th>
+            <th>E-mail</th>
+            <th>Status</th>
+            <th class="actions-column">Acoes</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (pessoa of pessoas(); track pessoa.id) {
+            <tr>
+              <td>{{ pessoa.nome }}</td>
+              <td>{{ pessoa.cpf }}</td>
+              <td>{{ pessoa.email }}</td>
+              <td>
+                <span class="badge" [class.active]="pessoa.status === 'ATIVO'" [class.inactive]="pessoa.status === 'INATIVO'">
+                  {{ pessoa.status }}
+                </span>
+              </td>
+              <td>
+                <div class="row-actions">
+                  <a class="link-button" [routerLink]="['/pessoas', pessoa.id]">Ver</a>
+                  <a class="link-button" [routerLink]="['/pessoas', pessoa.id, 'editar']">Editar</a>
+                  <button class="link-button" type="button" (click)="alterarStatus(pessoa)">
+                    {{ pessoa.status === 'ATIVO' ? 'Inativar' : 'Reativar' }}
+                  </button>
+                  @if (pessoa.status === 'INATIVO') {
+                    <button class="link-button danger-link" type="button" (click)="excluir(pessoa)">Excluir</button>
+                  }
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

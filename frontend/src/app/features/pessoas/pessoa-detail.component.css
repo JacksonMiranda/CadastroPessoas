@@ -1,0 +1,81 @@
+.detail-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 18px;
+}
+
+.detail-item {
+  display: grid;
+  gap: 6px;
+}
+
+.detail-item span {
+  color: #64748b;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.detail-item strong {
+  color: #172033;
+  font-size: 1rem;
+}
+
+.addresses-panel {
+  margin-bottom: 18px;
+}
+
+.section-title h2 {
+  font-size: 1.15rem;
+  margin: 0 0 16px;
+}
+
+.addresses {
+  display: grid;
+  gap: 12px;
+}
+
+.address-card {
+  align-items: flex-start;
+  border: 1px solid #e3e8ef;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  padding: 16px;
+}
+
+.address-card h3,
+.address-card p {
+  margin: 0;
+}
+
+.address-card h3 {
+  font-size: 1rem;
+}
+
+.address-card p {
+  color: #64748b;
+}
+
+.critical-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 900px) {
+  .detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .address-card {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
