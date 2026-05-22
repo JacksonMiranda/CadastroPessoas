@@ -1,5 +1,25 @@
 # Attus Pessoas
 
+## Guia do Avaliador
+
+Mapeamento direto de cada requisito do desafio tecnico para onde encontra-lo neste repositorio.
+
+| Requisito | Onde encontrar | Como verificar |
+|---|---|---|
+| **Fluxo completo** (login, CRUD, status, exclusao) | `frontend/src/app/features/` | Acesse http://localhost:4200, faca login com `admin` / `admin123` e use a interface |
+| **Validacoes no front-end** (CPF, CEP, UF, principal unico, motivo) | `frontend/src/app/features/pessoas/pessoa.validators.ts` e `pessoa-form.component.ts` | Tente salvar um formulario com CPF invalido ou sem endereco principal |
+| **Validacoes no back-end** (Bean Validation, CPF unico, CPF imutavel, endereco principal, motivo) | `backend/src/main/java/com/attus/pessoas/application/pessoa/PessoaService.java` e `infrastructure/web/PessoaController.java` | Envie `POST /api/pessoas` com CPF ja cadastrado e observe o `409`; envie sem motivo ao inativar e observe o `422` |
+| **Persistencia** (PostgreSQL 16, Flyway, constraints no banco) | `backend/src/main/resources/db/migration/` | `docker compose exec db psql -U attus -d attus -c "\d pessoas"` |
+| **Logs minimos** (correlationId, CPF mascarado, eventos criacao/edicao/status/erro) | `backend/src/main/java/com/attus/pessoas/application/pessoa/PessoaService.java` e `infrastructure/web/CorrelationIdFilter.java` | `docker compose logs -f backend` durante qualquer operacao |
+| **Testes back-end** (unitarios + integracao, 17 testes) | `backend/src/test/` | `cd backend && mvn test` |
+| **Testes front-end** (componentes e servico) | `frontend/src/app/` (`*.spec.ts`) | `cd frontend && npm test -- --watch=false --browsers=ChromeHeadless` |
+| **Documentacao da API** | http://localhost:8080/swagger-ui.html e [docs/api.md](docs/api.md) | Abra o Swagger com o backend rodando |
+| **Analise de incidente** | [docs/incidente.md](docs/incidente.md) | Leitura direta |
+| **Nota tecnica** (decisoes, trade-offs, melhorias) | [docs/nota-tecnica.md](docs/nota-tecnica.md) | Leitura direta |
+| **Execucao local** | Secao "Como executar o projeto" abaixo | `docker compose up --build` |
+
+---
+
 ## Descricao
 
 Sistema full stack para gestao de pessoas, criado para desafio tecnico da vaga Desenvolvedor Full Stack Java & Angular/React da Attus. A funcionalidade implementada cobre login JWT, CRUD de pessoas, enderecos, alteracao de status, persistencia em banco relacional, validacoes, logs, testes e documentacao tecnica.
@@ -126,6 +146,24 @@ npm test -- --watch=false --browsers=ChromeHeadless
 ```
 
 Os testes de integracao do back-end usam H2 em modo PostgreSQL para manter `mvn test` executavel sem depender do daemon Docker. O ambiente de execucao da aplicacao usa PostgreSQL real via Docker Compose.
+
+## Logs
+
+Os logs da aplicacao incluem nivel, timestamp, `correlationId` por requisicao e CPF mascarado.
+
+**Via Docker Compose (stack completa):**
+
+```bash
+# back-end em tempo real
+docker compose logs -f backend
+
+# ultimas 100 linhas
+docker compose logs --tail=100 backend
+```
+
+**Via Maven (execucao local):**
+
+Os logs saem diretamente no terminal onde o `mvn spring-boot:run` esta rodando.
 
 ## Documentacao da API
 
