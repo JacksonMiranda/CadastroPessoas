@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:attus_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  flyway:
+    enabled: false
+
+app:
+  security:
+    jwt-secret: attus-test-secret-key-with-at-least-32-characters
+    jwt-expiration-minutes: 120
+  cors:
+    allowed-origins: http://localhost:4200
