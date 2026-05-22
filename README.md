@@ -104,7 +104,7 @@ Exemplo em [.env.example](.env.example):
 - `DB_PASSWORD`
 - `JWT_SECRET`
 - `JWT_EXPIRATION_MINUTES`
-- `CORS_ALLOWED_ORIGINS`
+- `CORS_ALLOWED_ORIGINS`: origens do front separadas por virgula, como `http://localhost:4200,http://127.0.0.1:4200`
 - `POSTGRES_PORT`
 - `BACKEND_PORT`
 - `FRONTEND_PORT`

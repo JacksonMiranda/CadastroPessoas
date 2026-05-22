@@ -3,6 +3,7 @@ package com.attus.pessoas.application.pessoa;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -113,6 +114,28 @@ class PessoaServiceTest {
 
         assertThat(response.nome()).isEqualTo("Joao Atualizado");
         assertThat(response.cpf()).isEqualTo("52998224725");
+    }
+
+    @Test
+    void deveListarPorStatusQuandoBuscaTextualNaoFoiInformada() {
+        when(pessoaRepository.buscarPorStatus(StatusPessoa.ATIVO)).thenReturn(List.of());
+
+        var response = pessoaService.listar(StatusPessoa.ATIVO, " ");
+
+        assertThat(response).isEmpty();
+        verify(pessoaRepository).buscarPorStatus(StatusPessoa.ATIVO);
+        verify(pessoaRepository, never()).buscarComFiltros(any(), any());
+    }
+
+    @Test
+    void deveNormalizarBuscaTextualAntesDeConsultar() {
+        when(pessoaRepository.buscarComFiltros(StatusPessoa.ATIVO, "joao")).thenReturn(List.of());
+
+        var response = pessoaService.listar(StatusPessoa.ATIVO, "  JOAO  ");
+
+        assertThat(response).isEmpty();
+        verify(pessoaRepository).buscarComFiltros(eq(StatusPessoa.ATIVO), eq("joao"));
+        verify(pessoaRepository, never()).buscarPorStatus(any());
     }
 
     private PessoaCreateRequest createRequest(String cpf) {

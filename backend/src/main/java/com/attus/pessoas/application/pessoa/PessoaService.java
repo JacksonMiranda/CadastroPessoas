@@ -16,6 +16,7 @@ import com.attus.pessoas.domain.pessoa.Pessoa;
 import com.attus.pessoas.domain.pessoa.PessoaRepository;
 import com.attus.pessoas.domain.pessoa.StatusPessoa;
 import java.util.List;
+import java.util.Locale;
 import java.util.UUID;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -37,7 +38,13 @@ public class PessoaService {
 
     @Transactional(readOnly = true)
     public List<PessoaResponse> listar(StatusPessoa status, String q) {
-        String searchTerm = StringUtils.hasText(q) ? q.trim() : null;
+        if (!StringUtils.hasText(q)) {
+            return pessoaRepository.buscarPorStatus(status).stream()
+                    .map(PessoaResponse::from)
+                    .toList();
+        }
+
+        String searchTerm = q.trim().toLowerCase(Locale.ROOT);
         return pessoaRepository.buscarComFiltros(status, searchTerm).stream()
                 .map(PessoaResponse::from)
                 .toList();

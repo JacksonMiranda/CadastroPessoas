@@ -20,7 +20,16 @@ public interface PessoaRepository extends JpaRepository<Pessoa, UUID> {
             select distinct p
             from Pessoa p
             where (:status is null or p.status = :status)
-              and (:q is null or lower(p.nome) like lower(concat('%', :q, '%')) or p.cpf like concat('%', :q, '%'))
+            order by p.nome asc
+            """)
+    List<Pessoa> buscarPorStatus(@Param("status") StatusPessoa status);
+
+    @EntityGraph(attributePaths = "enderecos")
+    @Query("""
+            select distinct p
+            from Pessoa p
+            where (:status is null or p.status = :status)
+              and (lower(p.nome) like concat('%', :q, '%') or p.cpf like concat('%', :q, '%'))
             order by p.nome asc
             """)
     List<Pessoa> buscarComFiltros(@Param("status") StatusPessoa status, @Param("q") String q);
