@@ -7,7 +7,7 @@ Sistema full stack para gestao de pessoas, criado para desafio tecnico da vaga D
 ## Stack utilizada
 
 - Front-end: Angular 20, TypeScript, Reactive Forms e CSS puro.
-- Back-end: Java 21, Spring Boot 3.3, Spring Web, Spring Data JPA, Bean Validation e Spring Security.
+- Back-end: Java 21, Spring Boot 3.5.14, Spring Web, Spring Data JPA, Bean Validation e Spring Security.
 - Banco de dados: PostgreSQL 16 com Flyway para migrations.
 - Testes: JUnit 5, Mockito, Spring Boot Test, H2 em modo PostgreSQL para integracao local, Jasmine/Karma no Angular.
 - Documentacao da API: Swagger/OpenAPI via springdoc e resumo em [docs/api.md](docs/api.md).
@@ -52,6 +52,12 @@ Acessos:
 - Swagger: http://localhost:8080/swagger-ui.html
 - PostgreSQL: `localhost:5432` (`attus` / `attus` / `attus`)
 
+Se alguma porta local ja estiver ocupada, ajuste via variavel de ambiente, por exemplo:
+
+```bash
+POSTGRES_PORT=5433 docker compose up --build
+```
+
 ### Opcao 2: desenvolvimento local
 
 Subir somente o banco:
@@ -87,6 +93,9 @@ Exemplo em [.env.example](.env.example):
 - `JWT_SECRET`
 - `JWT_EXPIRATION_MINUTES`
 - `CORS_ALLOWED_ORIGINS`
+- `POSTGRES_PORT`
+- `BACKEND_PORT`
+- `FRONTEND_PORT`
 
 ## Como rodar os testes
 

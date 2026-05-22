@@ -29,7 +29,7 @@ create table enderecos (
     complemento varchar(80),
     bairro varchar(80) not null,
     cidade varchar(80) not null,
-    uf char(2) not null,
+    uf varchar(2) not null,
     principal boolean not null default false,
     constraint chk_enderecos_cep_digits check (cep ~ '^[0-9]{8}$')
 );

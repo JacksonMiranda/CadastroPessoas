@@ -7,7 +7,7 @@ services:
       POSTGRES_USER: attus
       POSTGRES_PASSWORD: attus
     ports:
-      - "5432:5432"
+      - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       - postgres-data:/var/lib/postgresql/data
     healthcheck:
@@ -27,7 +27,7 @@ services:
       JWT_SECRET: attus-local-development-secret-key-with-at-least-32-characters
       CORS_ALLOWED_ORIGINS: http://localhost:4200
     ports:
-      - "8080:8080"
+      - "${BACKEND_PORT:-8080}:8080"
     depends_on:
       db:
         condition: service_healthy
@@ -37,7 +37,7 @@ services:
       context: ./frontend
     container_name: attus-frontend
     ports:
-      - "4200:80"
+      - "${FRONTEND_PORT:-4200}:80"
     depends_on:
       - backend
 
