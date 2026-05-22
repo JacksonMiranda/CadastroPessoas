@@ -66,6 +66,18 @@ Subir somente o banco:
 docker compose up -d db
 ```
 
+Se a porta `5432` ja estiver ocupada, suba o banco em outra porta e ajuste o `DB_URL` do back-end:
+
+```powershell
+$env:POSTGRES_PORT = "5433"
+docker compose up -d db
+$env:DB_URL = "jdbc:postgresql://localhost:5433/attus"
+cd backend
+mvn spring-boot:run
+```
+
+O back-end tambem carrega um arquivo `.env` opcional na raiz do projeto. Em Windows/PowerShell, crie `.env` a partir de [.env.example](.env.example) e ajuste `DB_URL` quando usar uma porta alternativa.
+
 Executar o back-end:
 
 ```bash
